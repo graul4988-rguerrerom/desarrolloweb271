@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de productos</title>
+</head>
+<body>
+
+    <h1>Calculadora de productos</h1>
+
+    <label>Precio del producto 1:</label>
+    <input type="number" id="precio1" value="100">
+
+    <br><br>
+
+    <label>Precio del producto 2:</label>
+    <input type="number" id="precio2" value="200">
+
+    <br><br>
+
+    <button onclick="calcular()">Calcular total</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function calcular() {
+            var precio1 = document.getElementById("precio1").value;
+            var precio2 = document.getElementById("precio2").value;
+
+            var total = precio1 + precio2;
+
+            document.getElementById("total").innerHTML = total;
+        }
+    </script>
+
+</body>
+</html>
