@@ -303,19 +303,20 @@
   <script>
     // Imagen de respaldo si aún no existe la captura del trabajo
     document.querySelectorAll('.trabajo img').forEach(function (img) {
-      img.addEventListener('error', function () {
-        var texto = img.alt.slice(0, 28);
-        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-          img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="188">' +
-            '<rect width="100%" height="100%" fill="#e8f0fb"/>' +
-            '<text x="50%" y="50%" text-anchor="middle" fill="#1a5fb4" ' +
-           'font-family="Arial" font-size="15">' + texto + '</text></svg>');
-          '<rect width="100%" height="100%" fill="#e8f0fb"/>' +
-          '<text x="50%" y="50%" text-anchor="middle" fill="#1a5fb4" ' +
-          'font-family="Arial" font-size="15">' + texto + '</text></svg>');
-      }, { once: true });
-    });
+  img.addEventListener('error', function () {
+    var texto = img.alt.slice(0, 28);
+
+    img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="188">' +
+      '<rect width="100%" height="100%" fill="#e8f0fb"/>' +
+      '<text x="50%" y="50%" text-anchor="middle" fill="#1a5fb4" font-family="Arial" font-size="15">' +
+      texto +
+      '</text></svg>'
+    );
+
+  }, { once: true });
+});
+
 
     // Resalta en el índice la sección que se está viendo
     var enlaces = document.querySelectorAll('nav a');
